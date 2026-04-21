@@ -1,5 +1,5 @@
-import { Request, Response, NextFunction } from "express";
 import { z } from "zod";
+import { validate } from "./validate";
 
 const signupSchema = z.object({
   name: z.string().min(1, "Name is required."),
@@ -17,38 +17,6 @@ const loginSchema = z.object({
   password: z.string().min(1, "Password is required."),
 });
 
-export const validateSignup = (req: Request, res: Response, next: NextFunction): void => {
-  const result = signupSchema.safeParse(req.body);
-  if (!result.success) {
-    res.status(400).json({
-      success: false,
-      message: result.error.issues[0].message,
-    });
-    return;
-  }
-  next();
-};
-
-export const validateVerifyOTP = (req: Request, res: Response, next: NextFunction): void => {
-  const result = verifyOTPSchema.safeParse(req.body);
-  if (!result.success) {
-    res.status(400).json({
-      success: false,
-      message: result.error.issues[0].message,
-    });
-    return;
-  }
-  next();
-};
-
-export const validateLogin = (req: Request, res: Response, next: NextFunction): void => {
-  const result = loginSchema.safeParse(req.body);
-  if (!result.success) {
-    res.status(400).json({
-      success: false,
-      message: result.error.issues[0].message,
-    });
-    return;
-  }
-  next();
-};
+export const validateSignup = validate(signupSchema);
+export const validateVerifyOTP = validate(verifyOTPSchema);
+export const validateLogin = validate(loginSchema);

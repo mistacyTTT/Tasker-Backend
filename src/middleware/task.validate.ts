@@ -1,5 +1,5 @@
-import { Request, Response, NextFunction } from "express";
 import { z } from "zod";
+import { validate } from "./validate";
 import { Priority } from "../interfaces/task.interface";
 
 const createTaskSchema = z.object({
@@ -12,19 +12,4 @@ const createTaskSchema = z.object({
   notify: z.string().optional(),
 });
 
-export class TaskValidator {
-  validateCreateTask(req: Request, res: Response, next: NextFunction): void {
-    const result = createTaskSchema.safeParse(req.body);
-
-    if (!result.success) {
-      res.status(400).json({
-        success: false,
-        message: result.error.issues[0].message,
-      });
-      return;
-    }
-
-    req.body = result.data;
-    next();
-  }
-}
+export const validateCreateTask = validate(createTaskSchema);
